@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REF IQ – Ansetzungen automatisch: Anleitung für GMX, WEB.DE, Yahoo, iCloud und Gmail</title>
+<meta name="description" content="Ausführliche Schritt-für-Schritt-Anleitung: IMAP erlauben und App-Passwort erstellen für GMX, WEB.DE, Yahoo, iCloud, Gmail und andere Anbieter, damit REF IQ Ansetzungen automatisch findet.">
+<link rel="canonical" href="https://bennimuc05.github.io/ref-iq/imap-anleitung.html">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="REF IQ">
+<meta property="og:title" content="REF IQ – Ansetzungen automatisch einrichten">
+<meta property="og:description" content="Schritt für Schritt für GMX, WEB.DE, Yahoo, iCloud, Gmail und andere Anbieter.">
+<meta property="og:url" content="https://bennimuc05.github.io/ref-iq/imap-anleitung.html">
+<meta property="og:locale" content="de_DE">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04070d;--panel:#0a1220;--panel2:#0e1830;--cyan:#22d3ee;--cyan2:#67e8f9;--text:#f4f7fb;--muted:#a9bdd2;--line:rgba(103,232,249,.18);--lime:#a3e635;--warn:#fbbf24}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 80% -10%,rgba(34,211,238,.15),transparent 60%);pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+header{position:sticky;top:0;background:rgba(4,7,13,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:50}
+.nav{max-width:900px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:900;letter-spacing:.14em;color:var(--text);text-decoration:none}
+.nav a.back{color:var(--cyan2);text-decoration:none;font-weight:700;font-size:16px}
+.wrap{max-width:900px;margin:auto;padding:0 20px 70px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:44px 0 14px;font-weight:900}
+h1 span{color:var(--cyan)}
+.lead{color:var(--muted);font-size:20px;max-width:720px}
+h2{font-size:30px;margin:0 0 6px;font-weight:900}
+h3{font-size:21px;margin:26px 0 8px}
+p{margin:10px 0}
+.small{color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin:26px 0;scroll-margin-top:86px}
+.card:target{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--cyan2);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+ol.steps{margin:14px 0 6px 0;list-style:none;counter-reset:step}
+ol.steps li{counter-increment:step;position:relative;padding:12px 0 12px 58px;border-top:1px solid rgba(103,232,249,.1)}
+ol.steps li::before{content:counter(step);position:absolute;left:0;top:10px;width:40px;height:40px;border-radius:50%;background:var(--cyan);color:#03202b;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+ul{margin:8px 0 8px 22px}
+li{margin:6px 0}
+b.k{color:var(--cyan2)}
+.btn{display:inline-block;background:var(--cyan);color:#03202b;font-weight:800;border-radius:999px;padding:13px 24px;font-size:17px;text-decoration:none;margin:12px 10px 4px 0}
+.btn.ghost{background:transparent;color:var(--cyan2);border:1px solid var(--line)}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0}
+.note.warn{border-color:rgba(251,191,36,.45)}
+.note b{color:var(--lime)}
+.note.warn b{color:var(--warn)}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 6px}
+.picker a{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--text);font-weight:800;font-size:19px;text-align:center}
+.picker a span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:4px}
+.picker a:hover{border-color:var(--cyan)}
+.search{width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px;margin-top:20px}
+.search::placeholder{color:var(--muted)}
+.schema{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.schema .box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px;text-align:center}
+.schema .arrow{color:var(--cyan);font-weight:900;font-size:20px}
+.schema .cap{width:100%;color:var(--muted);font-size:14px}
+details{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{font-weight:800;cursor:pointer;font-size:18px}
+footer{border-top:1px solid var(--line);padding:26px 20px 44px;text-align:center;color:var(--muted);font-size:15px}
+footer a{color:var(--cyan2)}
+@media(max-width:560px){body{font-size:17px}.card{padding:20px 16px}ol.steps li{padding-left:50px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="./">REF IQ</a>
+<a class="back" href="./">Zur Startseite</a>
+</div></header>
+<main class="wrap">
+<h1>Ansetzungen <span>automatisch</span> einrichten</h1>
+<p class="lead">REF IQ kann deine Ansetzungsmails selbst finden und eintragen. Dafür braucht die App ein eigenes <b>App-Passwort</b> von deinem Mail-Anbieter. Diese Anleitung zeigt dir Schritt für Schritt, wo du klicken musst. Nimm dir fünf Minuten Zeit, dann ist es erledigt.</p>
+
+<div class="note"><b>Wichtig zuerst:</b> Ein App-Passwort ist nicht dein normales Passwort. Es ist ein extra Passwort nur für REF IQ. Du kannst es jederzeit beim Anbieter löschen, dann kommt REF IQ nicht mehr an dein Postfach. Schicke dein Passwort oder App-Passwort niemals an den Support oder an andere Personen.</div>
+
+<h3>So funktioniert es insgesamt</h3>
+<div class="schema" aria-label="Schema der Einrichtung">
+<div class="box">1. Beim Anbieter<br>IMAP erlauben</div><div class="arrow">→</div>
+<div class="box">2. App-Passwort<br>für REF IQ erstellen</div><div class="arrow">→</div>
+<div class="box">3. In REF IQ<br>einfügen</div><div class="arrow">→</div>
+<div class="box">4. Einwilligen und<br>Automatisch übernehmen</div>
+<div class="cap">Schema zur Orientierung, keine Screenshots der Anbieter. Die genauen Menünamen stehen bei deinem Anbieter unten.</div>
+</div>
+<p>REF IQ stellt Server, Port 993 und SSL selbst ein. Du musst keine technischen Daten eintippen. Die Verarbeitung läuft nur auf deinem Handy: REF IQ sucht nur lesend nach Ansetzungsmails bestimmter Absender und Betreffbegriffe, ungefähr alle 15 Minuten. Andere Mails werden nicht gespeichert, keine Mail wird gelöscht oder als gelesen markiert.</p>
+
+<input class="search" id="suche" type="search" placeholder="Anbieter suchen, zum Beispiel GMX oder Yahoo" aria-label="Anbieter suchen">
+<nav class="picker" id="picker" aria-label="Anbieter auswählen">
+<a href="#gmx" data-name="gmx">GMX<span>gmx.de, gmx.net</span></a>
+<a href="#webde" data-name="web.de webde">WEB.DE<span>web.de</span></a>
+<a href="#yahoo" data-name="yahoo ymail">Yahoo<span>yahoo.de, yahoo.com</span></a>
+<a href="#icloud" data-name="icloud apple me.com">iCloud<span>icloud.com, me.com</span></a>
+<a href="#gmail" data-name="gmail google googlemail">Gmail<span>gmail.com</span></a>
+<a href="#outlook" data-name="outlook hotmail live msn microsoft">Outlook<span>hotmail, live, msn</span></a>
+<a href="#andere" data-name="andere sonstige imap">Andere<span>eigener IMAP-Anbieter</span></a>
+</nav>
+<p class="small">Tipp: Mache die Schritte am besten im Browser auf dem Handy oder Computer. Lass diese Seite offen und wechsle zwischen Browser und REF IQ.</p>
+
+<section class="card" id="gmx">
+<span class="tag">GMX</span>
+<h2>GMX einrichten</h2>
+<p class="small">Für Adressen wie name@gmx.de oder name@gmx.net. Bei GMX musst du IMAP erst im Browser erlauben, sonst klappt die Verbindung nicht.</p>
+<h3>Teil 1: IMAP bei GMX erlauben</h3>
+<ol class="steps">
+<li>Öffne im Browser <b class="k">gmx.net</b> und melde dich mit deiner GMX-Adresse und deinem normalen Passwort an.</li>
+<li>Tippe oben rechts auf deine <b class="k">Initialen</b> oder dein Profilbild.</li>
+<li>Wähle <b class="k">E-Mail-Einstellungen</b>.</li>
+<li>Öffne dort <b class="k">POP3/IMAP</b>.</li>
+<li>Schalte <b class="k">„POP3- und IMAP-Zugriff erlauben“</b> ein. Du solltest sehen, dass der Schalter jetzt aktiv ist.</li>
+<li>Speichere die Einstellung, falls ein Speichern-Button erscheint.</li>
+</ol>
+<h3>Teil 2: App-Passwort erstellen</h3>
+<ol class="steps">
+<li>Tippe wieder oben rechts auf deine <b class="k">Initialen</b>.</li>
+<li>Wähle <b class="k">Account verwalten</b>.</li>
+<li>Öffne <b class="k">Login &amp; Sicherheit</b>.</li>
+<li>Öffne <b class="k">App-Passwörter (für externe Apps)</b>.</li>
+<li>Erstelle ein neues App-Passwort und nenne es <b class="k">REF IQ</b>.</li>
+<li>GMX zeigt dir jetzt ein langes Passwort. <b>Kopiere es sofort</b>, du siehst es danach nicht noch einmal.</li>
+</ol>
+<h3>Teil 3: In REF IQ einfügen</h3>
+<ol class="steps">
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine GMX-E-Mail-Adresse ein.</li>
+<li>Füge das kopierte App-Passwort ein. Nicht dein normales GMX-Passwort.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b>. Über den Link darunter kannst du die Datenschutzerklärung lesen.</li>
+<li>Tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>. REF IQ testet die Verbindung und sucht die letzten 30 Tage.</li>
+</ol>
+<a class="btn" href="https://www.gmx.net" rel="noopener">GMX im Browser öffnen</a>
+<div class="note warn"><b>Häufiger Fehler:</b> „Anmeldung abgelehnt“ heißt bei GMX fast immer: IMAP ist noch nicht erlaubt (Teil 1) oder du hast das normale Passwort statt des App-Passworts eingefügt. Prüfe beides und versuche es dann erneut.</div>
+</section>
+
+<section class="card" id="webde">
+<span class="tag">WEB.DE</span>
+<h2>WEB.DE einrichten</h2>
+<p class="small">Für Adressen wie name@web.de. WEB.DE gehört zur gleichen Firma wie GMX, die Schritte sind fast gleich. Auch hier musst du IMAP erst im Browser erlauben.</p>
+<h3>Teil 1: IMAP bei WEB.DE erlauben</h3>
+<ol class="steps">
+<li>Öffne im Browser <b class="k">web.de</b> und melde dich mit deiner WEB.DE-Adresse und deinem normalen Passwort an.</li>
+<li>Tippe oben rechts auf deine <b class="k">Initialen</b> oder dein Profilbild.</li>
+<li>Wähle <b class="k">E-Mail-Einstellungen</b>.</li>
+<li>Öffne dort <b class="k">POP3/IMAP</b>.</li>
+<li>Schalte <b class="k">„POP3- und IMAP-Zugriff erlauben“</b> ein.</li>
+<li>Speichere die Einstellung, falls ein Speichern-Button erscheint.</li>
+</ol>
+<h3>Teil 2: App-Passwort erstellen</h3>
+<ol class="steps">
+<li>Tippe wieder oben rechts auf deine <b class="k">Initialen</b>.</li>
+<li>Wähle <b class="k">Account verwalten</b>.</li>
+<li>Öffne <b class="k">Login &amp; Sicherheit</b>.</li>
+<li>Öffne <b class="k">App-Passwörter (für externe Apps)</b>.</li>
+<li>Erstelle ein neues App-Passwort und nenne es <b class="k">REF IQ</b>.</li>
+<li><b>Kopiere das angezeigte Passwort sofort</b>, du siehst es danach nicht noch einmal.</li>
+</ol>
+<h3>Teil 3: In REF IQ einfügen</h3>
+<ol class="steps">
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine WEB.DE-E-Mail-Adresse ein und füge das App-Passwort ein.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b>.</li>
+<li>Tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>. REF IQ testet die Verbindung und sucht die letzten 30 Tage.</li>
+</ol>
+<a class="btn" href="https://web.de" rel="noopener">WEB.DE im Browser öffnen</a>
+<div class="note warn"><b>Häufiger Fehler:</b> „Anmeldung abgelehnt“ heißt bei WEB.DE fast immer: IMAP ist noch nicht erlaubt (Teil 1) oder es ist das normale Passwort statt des App-Passworts. Prüfe beides und versuche es erneut.</div>
+</section>
+
+<section class="card" id="yahoo">
+<span class="tag">Yahoo</span>
+<h2>Yahoo einrichten</h2>
+<p class="small">Für Adressen wie name@yahoo.de oder name@yahoo.com. Yahoo nimmt für Apps nur ein App-Passwort, dein normales Passwort funktioniert hier nicht.</p>
+<ol class="steps">
+<li>Öffne im Browser die <b class="k">Yahoo-Kontosicherheit</b> (Button unten) und melde dich an.</li>
+<li>Suche den Bereich <b class="k">Externe Verbindungen</b> beziehungsweise <b class="k">App-Passwort erstellen</b>.</li>
+<li>Tippe auf <b class="k">App-Passwort erstellen</b>.</li>
+<li>Trage als Namen <b class="k">REF IQ</b> ein und bestätige.</li>
+<li>Yahoo zeigt dir ein Passwort aus mehreren Blöcken. <b>Kopiere es komplett</b>, am besten ohne Leerzeichen dazwischen.</li>
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine Yahoo-Adresse ein und füge das App-Passwort ein.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b> und tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>.</li>
+</ol>
+<a class="btn" href="https://login.yahoo.com/account/security" rel="noopener">Yahoo-Kontosicherheit öffnen</a>
+<div class="note warn"><b>Häufiger Fehler:</b> Wenn Yahoo kein App-Passwort anbietet, ist oft die Bestätigung in zwei Schritten noch nicht eingeschaltet. Schalte sie in der Kontosicherheit ein und versuche es dann erneut. Ein altes, schon einmal benutztes App-Passwort kannst du nicht wieder ansehen, erstelle dann einfach ein neues.</div>
+</section>
+
+<section class="card" id="icloud">
+<span class="tag">iCloud</span>
+<h2>iCloud einrichten</h2>
+<p class="small">Für Adressen wie name@icloud.com oder name@me.com. Apple nennt das App-Passwort „App-spezifisches Passwort“.</p>
+<ol class="steps">
+<li>Öffne im Browser <b class="k">account.apple.com</b> und melde dich mit deiner Apple-ID an.</li>
+<li>Öffne <b class="k">Anmelden und Sicherheit</b>.</li>
+<li>Öffne <b class="k">App-spezifische Passwörter</b>.</li>
+<li>Erstelle ein neues Passwort und nenne es <b class="k">REF IQ</b>. Apple fragt eventuell nach deinem normalen Passwort oder einem Code auf deinem Gerät, das ist normal.</li>
+<li><b>Kopiere das angezeigte Passwort sofort</b>, du siehst es danach nicht noch einmal.</li>
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine iCloud-Adresse ein und füge das App-spezifische Passwort ein.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b> und tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>.</li>
+</ol>
+<a class="btn" href="https://account.apple.com" rel="noopener">Apple-ID-Konto öffnen</a>
+<a class="btn ghost" href="https://support.apple.com/de-de/102654" rel="noopener">Apple-Hilfe dazu</a>
+<div class="note warn"><b>Häufiger Fehler:</b> Ohne Zwei-Faktor-Authentifizierung für deine Apple-ID gibt es keine App-spezifischen Passwörter. Schalte sie auf deinem iPhone, iPad oder Mac ein und versuche es dann erneut.</div>
+</section>
+
+<section class="card" id="gmail">
+<span class="tag">Gmail</span>
+<h2>Gmail einrichten</h2>
+<p class="small">Für Adressen wie name@gmail.com. Ehrlich gesagt: Google empfiehlt App-Passwörter nicht mehr und bietet sie nicht jedem Konto an. REF IQ hat keine offizielle Google-Freigabe. Wenn Google dir ein App-Passwort anbietet, geht es so:</p>
+<ol class="steps">
+<li>Schalte in deinem Google-Konto die <b class="k">Bestätigung in zwei Schritten</b> ein, falls sie noch aus ist. Ohne sie gibt es kein App-Passwort.</li>
+<li>Öffne im Browser die Google-Seite für <b class="k">App-Passwörter</b> (Button unten) und melde dich an.</li>
+<li>Erstelle ein neues App-Passwort und nenne es <b class="k">REF IQ</b>.</li>
+<li><b>Kopiere das angezeigte Passwort sofort.</b></li>
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine Gmail-Adresse ein und füge das App-Passwort ein.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b> und tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>.</li>
+</ol>
+<a class="btn" href="https://myaccount.google.com/apppasswords" rel="noopener">Google App-Passwörter öffnen</a>
+<a class="btn ghost" href="https://support.google.com/mail/answer/97150?hl=de" rel="noopener">Google-Hilfe zu IMAP</a>
+<div class="note warn"><b>Wenn Google dir kein App-Passwort anbietet:</b> Das ist bei vielen Konten normal und kein Fehler von dir. Teile die Ansetzungsmail dann einfach an REF IQ oder füge den Text in der App ein. Das geht immer und ohne Einrichtung.</div>
+</section>
+
+<section class="card" id="outlook">
+<span class="tag">Outlook / Hotmail</span>
+<h2>Outlook, Hotmail, Live und MSN</h2>
+<p>Hier müssen wir ehrlich sein: Microsoft erlaubt für private Konten <b>keine IMAP-Anmeldung mehr mit Passwort oder App-Passwort</b>, sondern nur noch die Microsoft-Anmeldung. Darum kann REF IQ diese Postfächer zurzeit nicht automatisch prüfen, egal welches Passwort du einträgst.</p>
+<p>Das geht stattdessen immer:</p>
+<ul>
+<li>Öffne die Ansetzungsmail und teile sie an REF IQ.</li>
+<li>Oder kopiere den Text der Mail und füge ihn in REF IQ beim Ansetzungs-Import ein.</li>
+<li>Oder lasse deine Ansetzungen an eine andere Adresse schicken, zum Beispiel GMX, WEB.DE, Yahoo oder iCloud, und richte die Automatik dort ein.</li>
+</ul>
+<div class="note"><b>Merke:</b> Wenn dir eine andere App für Outlook ein Passwort abfragt, sei vorsichtig. Für private Microsoft-Konten ist das kein offizieller Weg mehr.</div>
+</section>
+
+<section class="card" id="andere">
+<span class="tag">Andere Anbieter</span>
+<h2>Anderer IMAP-Anbieter</h2>
+<p class="small">Zum Beispiel eine eigene Domain oder ein kleinerer Anbieter. REF IQ kennt die bekanntesten Anbieter automatisch. Bei anderen brauchst du den IMAP-Server deines Anbieters.</p>
+<ol class="steps">
+<li>Suche in der Hilfe deines Anbieters nach <b class="k">„IMAP“</b> und <b class="k">„App-Passwort“</b>. Viele Anbieter haben dafür eine eigene Hilfeseite.</li>
+<li>Erlaube IMAP in den Einstellungen deines Postfachs, falls es einen Schalter dafür gibt.</li>
+<li>Erstelle ein App-Passwort nur für REF IQ, falls dein Anbieter das anbietet. Wenn nicht, frage beim Anbieter nach, ob IMAP mit Passwort erlaubt ist.</li>
+<li>Notiere dir den <b class="k">IMAP-Server</b>, zum Beispiel imap.dein-anbieter.de. Port ist fast immer 993 mit SSL.</li>
+<li>Öffne REF IQ und gehe zu <b class="k">Einstellungen → Ansetzungen automatisch</b>.</li>
+<li>Trage deine E-Mail-Adresse und das App-Passwort ein.</li>
+<li>Öffne <b class="k">„Erweitert“</b> und trage dort den IMAP-Server deines Anbieters ein.</li>
+<li>Setze den Haken bei <b class="k">„Ich willige ein“</b> und tippe <b class="k">„Automatisch Ansetzungen übernehmen“</b>.</li>
+</ol>
+<div class="note warn"><b>Häufiger Fehler:</b> Ein falscher Servername. Prüfe die Schreibweise genau, zum Beispiel imap statt mail, und ob dein Anbieter eine andere Adresse nennt.</div>
+</section>
+
+<section class="card" id="fehler">
+<span class="tag">Hilfe</span>
+<h2>Häufige Fehler und Lösungen</h2>
+<details><summary>„Anmeldung abgelehnt“ oder „Passwort falsch“</summary>
+<p>Fast immer ist es eines davon: Du hast das normale Passwort statt des App-Passworts eingefügt, IMAP ist beim Anbieter noch nicht erlaubt (GMX und WEB.DE), oder das App-Passwort wurde schon gelöscht. Erstelle zur Sicherheit ein neues App-Passwort und füge es frisch ein. Achte darauf, keine Leerzeichen am Anfang oder Ende mitzukopieren.</p></details>
+<details><summary>Es wird keine Ansetzung gefunden</summary>
+<p>REF IQ sucht nur nach Ansetzungsmails bestimmter Absender und Betreffbegriffe, zum Beispiel DFBnet oder BFV mit Ansetzung, Einteilung, Spielverlegung oder Spielabsage. Die erste Suche geht 30 Tage zurück. Prüfe, ob die Mail wirklich in diesem Postfach und im Posteingang liegt, nicht in einem Unterordner oder im Spam. Unsichere Fälle zeigt REF IQ als „Bitte prüfen“, statt sie falsch einzutragen.</p></details>
+<details><summary>Die Automatik prüft nicht sofort</summary>
+<p>REF IQ prüft ungefähr alle 15 Minuten und beim Öffnen der App. Android darf Hintergrundarbeit bei Akkusparen etwas verschieben, das ist normal. In den Einstellungen kannst du jederzeit „Sofort prüfen“ tippen.</p></details>
+<details><summary>Ich habe das App-Passwort verloren</summary>
+<p>Kein Problem. App-Passwörter kann man nicht wieder ansehen, aber du kannst jederzeit ein neues erstellen. Lösche das alte beim Anbieter und trage das neue in REF IQ ein.</p></details>
+<details><summary>Verbindung klappt, aber es kommt ein Fehler</summary>
+<p>Prüfe deine Internetverbindung. Wenn du „Nur WLAN“ eingeschaltet hast, wartet REF IQ auf WLAN. Bei einem Anbieter-Fehler hilft oft: kurz warten und „Sofort prüfen“ tippen.</p></details>
+</section>
+
+<section class="card" id="sicherheit">
+<span class="tag">Sicherheit und Datenschutz</span>
+<h2>Was REF IQ sieht und was nicht</h2>
+<ul>
+<li>Verarbeitung nur auf deinem Handy. Keine Weitergabe an REF-IQ-Server, Supabase, KI oder Werbung.</li>
+<li>REF IQ verbindet sich direkt und verschlüsselt (TLS) mit deinem Mail-Anbieter und liest nur: keine Mail wird gelöscht, geändert oder als gelesen markiert.</li>
+<li>Gesucht wird nur nach Ansetzungsmails bestimmter Absender und Betreffbegriffe. Zuerst nur Kopfzeilen, der Text nur bei Kandidaten, Anhänge nie.</li>
+<li>Andere Mails werden nicht gespeichert. Die Rohmail wird nach dem Auslesen verworfen.</li>
+<li>E-Mail-Adresse und App-Passwort liegen verschlüsselt nur auf deinem Gerät und sind von Backup, Export und Sync ausgeschlossen.</li>
+<li>Die offizielle DFBnet-Bestätigung klickt REF IQ niemals automatisch. Das machst immer du selbst.</li>
+</ul>
+<h3>Widerrufen und trennen</h3>
+<ol class="steps">
+<li>In REF IQ: <b class="k">Einstellungen → Ansetzungen automatisch → Pausieren</b> hält die Automatik an.</li>
+<li><b class="k">Trennen</b> löscht Zugang, Prüfstand und ausstehende Vorschauen auf dem Handy. Du entscheidest dabei, ob importierte Spiele bleiben oder gelöscht werden.</li>
+<li>Beim Anbieter: Lösche zusätzlich das App-Passwort für REF IQ in denselben Einstellungen, in denen du es erstellt hast. Dann kommt niemand mehr mit diesem Passwort an dein Postfach.</li>
+</ol>
+<p class="small">Die vollständige Datenschutzerklärung steht in der App unter Einstellungen → Rechtliches → Datenschutzerklärung, direkt an der Einwilligung über „Datenschutzerklärung lesen“.</p>
+</section>
+
+<p style="text-align:center;margin-top:34px"><a class="btn" href="./">REF IQ Startseite</a></p>
+</main>
+<footer>
+<p>REF IQ – Weniger Zweifel. Mehr Entscheidungen. Proudly made in Germany.</p>
+<p>Support: <a href="mailto:refiq.app@gmail.com">refiq.app@gmail.com</a></p>
+</footer>
+<script>
+var suche=document.getElementById('suche');
+suche.addEventListener('input',function(){
+  var q=suche.value.toLowerCase().trim();
+  document.querySelectorAll('#picker a').forEach(function(a){
+    a.style.display=(!q||a.dataset.name.indexOf(q)>-1||a.textContent.toLowerCase().indexOf(q)>-1)?'':'none';
+  });
+});
+</script>
+</body>
+</html>
