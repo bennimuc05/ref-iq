@@ -438,5 +438,22 @@ document.getElementById('wlForm').addEventListener('submit',function(e){
   }).finally(function(){if(timer)clearTimeout(timer)});
 });
 </script>
+<script id="refiq-invite">
+(function(){var q=new URLSearchParams(location.search);
+var kind=q.get('friend')?'friend':q.get('duel')?'duel':q.get('lernduell')?'lernduell':null;
+if(!kind)return;var code=(q.get(kind)||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(code.length<8)return;var deep='refiq://'+kind+'/'+code;
+var titles={friend:'Freundschaftsanfrage in REF IQ',duel:'REF-IQ-Duell öffnen',lernduell:'Lern-Duell öffnen'};
+var d=document.createElement('div');
+d.setAttribute('style','position:fixed;inset:0;z-index:9999;background:#05070a;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;text-align:center');
+d.innerHTML='<div><div style="font-size:15px;letter-spacing:.18em;color:#67e8f9;font-weight:800">REF IQ</div>'+
+'<h1 style="font-size:34px;line-height:1.15;margin:16px 0">'+titles[kind]+'</h1>'+
+'<p style="color:#aeb8c4;font-size:17px">Tippe auf den Button. Der Code wird in der App vorbefüllt, gesendet wird erst nach deinem Tippen.</p>'+
+'<a href="'+deep+'" style="display:block;background:#22d3ee;color:#04202b;font-weight:900;font-size:19px;padding:18px 28px;border-radius:999px;text-decoration:none;margin:26px 0 14px">In REF IQ öffnen</a>'+
+'<p style="color:#aeb8c4">Code als Fallback: <b style="color:#fff">'+code+'</b></p>'+
+'<p style="color:#6b7684;font-size:14px">Noch keine App? Schließe diese Seite und trag dich unten auf die Beta-Warteliste ein.</p>'+
+'<button onclick="this.closest(\'div\').parentNode.remove()" style="background:none;border:1px solid #334155;color:#fff;border-radius:999px;padding:12px 22px;font-weight:700">Website ansehen</button></div>';
+document.body.appendChild(d);})();
+</script>
 </body>
 </html>
