@@ -13,6 +13,19 @@
 <meta property="og:description" content="Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen.">
 <meta property="og:url" content="https://bennimuc05.github.io/ref-iq/imap-anleitung.html">
 <meta property="og:locale" content="de_DE">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:image" content="https://bennimuc05.github.io/ref-iq/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="REF IQ Logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REF IQ – Ansetzungen automatisch einrichten">
+<meta name="twitter:description" content="Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen.">
+<meta name="twitter:image" content="https://bennimuc05.github.io/ref-iq/og-image.png">
+<meta name="twitter:image:alt" content="REF IQ Logo">
+<link rel="icon" type="image/png" href="og-image.png">
+<link rel="apple-touch-icon" href="og-image.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#04070d;--panel:#0a1220;--panel2:#0e1830;--cyan:#22d3ee;--cyan2:#67e8f9;--text:#f4f7fb;--muted:#a9bdd2;--line:rgba(103,232,249,.18);--lime:#a3e635;--warn:#fbbf24}
@@ -63,13 +76,119 @@ footer{border-top:1px solid var(--line);padding:26px 20px 44px;text-align:center
 footer a{color:var(--cyan2)}
 @media(max-width:560px){body{font-size:17px}.card{padding:20px 16px}ol.steps li{padding-left:50px}}
 </style>
+<style>.skip{position:absolute;left:16px;top:-90px;z-index:300;background:#fff;color:#000;padding:12px 20px;border-radius:999px;font-weight:800;text-decoration:none;transition:top .2s ease}.skip:focus-visible{top:16px;outline:3px solid var(--cyan2,#67e8f9);outline-offset:3px}main:focus{outline:none}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--cyan2);outline-offset:3px}summary{border-radius:6px}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Ansetzungen automatisch einrichten",
+      "description": "Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen. Diese Anleitung zeigt Schritt für Schritt, wie du ein App-Passwort bei deinem Mail-Anbieter erstellst und in REF IQ einfügst.",
+      "inLanguage": "de-DE",
+      "url": "https://bennimuc05.github.io/ref-iq/imap-anleitung.html",
+      "image": "https://bennimuc05.github.io/ref-iq/og-image.png",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Beim Anbieter IMAP erlauben",
+          "text": "Erlaube bei deinem Mail-Anbieter den IMAP-Zugriff, falls er noch nicht erlaubt ist (zum Beispiel bei GMX und WEB.DE)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "App-Passwort für REF IQ erstellen",
+          "text": "Erstelle beim Anbieter ein eigenes App-Passwort nur für REF IQ. Es ist nicht dein normales Passwort und kann jederzeit wieder gelöscht werden."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "In REF IQ einfügen",
+          "text": "Füge E-Mail-Adresse und App-Passwort in REF IQ ein. Server, Port 993 und SSL stellt REF IQ selbst ein."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Einwilligen und Automatisch übernehmen",
+          "text": "Willige in die Verarbeitung ein und lasse Ansetzungen automatisch übernehmen. REF IQ prüft ungefähr alle 15 Minuten und beim Öffnen der App."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de-DE",
+      "url": "https://bennimuc05.github.io/ref-iq/imap-anleitung.html",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Muss ich mein Postfach verbinden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen. Die Automatik ist nur eine Bequemlichkeit. Ohne sie ist keine Funktion gesperrt oder schlechter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Geht Kopieren und Einfügen genauso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Kopiere den Text der Ansetzungs-E-Mail und füge ihn in REF IQ beim Ansetzungs-Import ein, oder teile die Mail mit REF IQ. Das Spiel wird genauso erkannt und eingetragen wie über die Automatik."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "„Anmeldung abgelehnt“ oder „Passwort falsch“",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fast immer ist es eines davon: Du hast das normale Passwort statt des App-Passworts eingefügt, IMAP ist beim Anbieter noch nicht erlaubt (GMX und WEB.DE), oder das App-Passwort wurde schon gelöscht. Erstelle zur Sicherheit ein neues App-Passwort und füge es frisch ein. Achte darauf, keine Leerzeichen am Anfang oder Ende mitzukopieren. Und keine Sorge: Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Es wird keine Ansetzung gefunden",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "REF IQ sucht nur nach Ansetzungsmails bestimmter Absender und Betreffbegriffe, zum Beispiel DFBnet oder BFV mit Ansetzung, Einteilung, Spielverlegung oder Spielabsage. Die erste Suche geht 30 Tage zurück. Prüfe, ob die Mail wirklich in diesem Postfach und im Posteingang liegt, nicht in einem Unterordner oder im Spam. Unsichere Fälle zeigt REF IQ als „Bitte prüfen“, statt sie falsch einzutragen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Die Automatik prüft nicht sofort",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "REF IQ prüft ungefähr alle 15 Minuten und beim Öffnen der App. Android darf Hintergrundarbeit bei Akkusparen etwas verschieben, das ist normal. In den Einstellungen kannst du jederzeit „Sofort prüfen“ tippen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ich habe das App-Passwort verloren",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kein Problem. App-Passwörter kann man nicht wieder ansehen, aber du kannst jederzeit ein neues erstellen. Lösche das alte beim Anbieter und trage das neue in REF IQ ein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Verbindung klappt, aber es kommt ein Fehler",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prüfe deine Internetverbindung. Wenn du „Nur WLAN“ eingeschaltet hast, wartet REF IQ auf WLAN. Bei einem Anbieter-Fehler hilft oft: kurz warten und „Sofort prüfen“ tippen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header><div class="nav">
 <a class="brand" href="./">REF IQ</a>
 <a class="back" href="./">Zur Startseite</a>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="inhalt" tabindex="-1">
 <h1>Ansetzungen <span>automatisch</span> einrichten</h1>
 <p class="lead">REF IQ kann deine Ansetzungsmails selbst finden und eintragen. Dafür braucht die App ein eigenes <b>App-Passwort</b> von deinem Mail-Anbieter. Diese Anleitung zeigt dir Schritt für Schritt, wo du klicken musst.</p>
 <div class="note"><b>Optional – nicht zwingend notwendig:</b> Optional: Du musst dein Postfach nicht verbinden. REF IQ funktioniert auch ohne IMAP vollständig und ohne Einschränkung. Du kannst eine Ansetzungs-E-Mail einfach kopieren und einfügen oder mit REF IQ teilen – das Spiel wird genauso eingetragen. Keine Funktion ist ohne IMAP gesperrt oder schlechter. Diese Anleitung ist nur für alle, die die Automatik möchten.</div>
@@ -77,10 +196,10 @@ footer a{color:var(--cyan2)}
 <div class="note"><b>Wichtig zuerst:</b> Ein App-Passwort ist nicht dein normales Passwort. Es ist ein extra Passwort nur für REF IQ. Du kannst es jederzeit beim Anbieter löschen, dann kommt REF IQ nicht mehr an dein Postfach. Schicke dein Passwort oder App-Passwort niemals an den Support oder an andere Personen.</div>
 
 <h3>So funktioniert es insgesamt</h3>
-<div class="schema" aria-label="Schema der Einrichtung">
-<div class="box">1. Beim Anbieter<br>IMAP erlauben</div><div class="arrow">→</div>
-<div class="box">2. App-Passwort<br>für REF IQ erstellen</div><div class="arrow">→</div>
-<div class="box">3. In REF IQ<br>einfügen</div><div class="arrow">→</div>
+<div class="schema" role="group" aria-label="Schema der Einrichtung">
+<div class="box">1. Beim Anbieter<br>IMAP erlauben</div><div class="arrow" aria-hidden="true">→</div>
+<div class="box">2. App-Passwort<br>für REF IQ erstellen</div><div class="arrow" aria-hidden="true">→</div>
+<div class="box">3. In REF IQ<br>einfügen</div><div class="arrow" aria-hidden="true">→</div>
 <div class="box">4. Einwilligen und<br>Automatisch übernehmen</div>
 <div class="cap">Schema zur Orientierung, keine Screenshots der Anbieter. Die genauen Menünamen stehen bei deinem Anbieter unten.</div>
 </div>

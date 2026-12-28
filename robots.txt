@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bennimuc05.github.io/ref-iq/sitemap.xml
